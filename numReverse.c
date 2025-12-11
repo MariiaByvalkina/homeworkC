@@ -1,10 +1,9 @@
-#include <stdio.h>
 #include <assert.h>
+#include <stdio.h>
 
 void countDigits(int n, int count[])
 {
-    while (n > 0)
-    {
+    while (n > 0) {
         count[n % 10]++;
         n /= 10;
     }
@@ -14,20 +13,16 @@ int minNumber(int count[])
 {
     int res = 0;
 
-    for (int i = 1; i <= 9; i++)
-    {
-        if (count[i] > 0)
-        {
+    for (int i = 1; i <= 9; i++) {
+        if (count[i] > 0) {
             res = i;
             count[i]--;
             break;
         }
     }
 
-    for (int i = 0; i <= 9; i++)
-    {
-        while (count[i] > 0)
-        {
+    for (int i = 0; i <= 9; i++) {
+        while (count[i] > 0) {
             res = res * 10 + i;
             count[i]--;
         }
@@ -36,10 +31,9 @@ int minNumber(int count[])
     return res;
 }
 
-
 void tests()
 {
-    int count[10] ={0};
+    int count[10] = { 0 };
     int n = 52;
     countDigits(n, count);
     assert(minNumber(count) == 25);
@@ -57,14 +51,13 @@ void tests()
     assert(minNumber(count) == 1234);
 }
 
-
 int main()
 {
     tests();
     int n = 0;
     scanf("%d", &n);
 
-    int count[10] = {0};
+    int count[10] = { 0 };
     countDigits(n, count);
     int res = minNumber(count);
 
