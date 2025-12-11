@@ -1,6 +1,6 @@
+#include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <assert.h>
 
 typedef struct Node {
     int value;
@@ -88,7 +88,6 @@ void reverse(List* list)
     list->head = prev;
 }
 
-
 void printList(List* list)
 {
     Node* current = list->head;
@@ -141,8 +140,6 @@ void testList()
 
     free(list);
 }
-
-
 
 int main()
 {
