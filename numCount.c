@@ -26,7 +26,6 @@ void numCount(int* arr, int count)
 
         printf("%d - %d\n", num, temp);
     }
-
 }
 
 int main()
