@@ -6,7 +6,7 @@
 typedef struct Stack Stack;
 
 // Создание нового пустого стека
-Stack create(void);
+Stack* create(void);
 
 // Добавление элемента на вершину стека
 void push(Stack* stack, int value);
