@@ -1,21 +1,19 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
-#include <string.h>
 
-typedef struct StackNode{
+typedef struct StackNode {
     int value;
     struct StackNode* next;
 } StackNode;
 
-typedef struct Stack{
+typedef struct Stack {
     StackNode* head;
 } Stack;
 
-Stack new(void) {
-    Stack stack = {
-        .head = NULL
-    };
+Stack create(void)
+{
+    Stack stack = { .head = NULL };
     return stack;
 }
 
@@ -26,8 +24,19 @@ void push(Stack* stack, int value)
     node->next = stack->head;
     stack->head = node;
 }
+
 int pop(Stack* stack)
 {
+    if (stack == NULL) {
+        printf("Нельзя извлечь элемент");
+        return 0;
+    }
+
+    if (stack->head == NULL) {
+        printf("Нельзя извлечь элемент");
+        return 0;
+    }
+
     StackNode* oldNode = stack->head;
     int res = oldNode->value;
     stack->head = oldNode->next;
@@ -39,20 +48,30 @@ bool isEmpty(Stack* stack)
 {
     if (stack->head != NULL) {
         return false;
-    } return true;
+    }
+    return true;
 }
 
 int peek(Stack* stack)
 {
+    if (stack == NULL) {
+        printf("Нельзя получить элемент");
+        return 0;
+    }
+
+    if (stack->head == NULL) {
+        printf("Нельзя получить элемент");
+        return 0;
+    }
+
     StackNode* node = stack->head;
     int res = node->value;
     return res;
 }
 
-void delete(Stack* stack)
+void destroy(Stack* stack)
 {
-    while (!isEmpty(stack)){
+    while (!isEmpty(stack)) {
         pop(stack);
     }
-    free(stack);
 }
