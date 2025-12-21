@@ -1,9 +1,8 @@
 #include <stdio.h>
-#include "stack.c"
-#include <string.h>
+#include "stack.h"
 #include <ctype.h>
 
-int predence(char op)
+int precedence(char op)
 {
     if (op == '+' || op == '-') {
         return 1;
@@ -13,51 +12,90 @@ int predence(char op)
     }
     return 0;
 }
+
 void sortStation(char infixStr[], char postfixStr[])
 {
-    Stack stack = new();
+    Stack* stack = create();
     int i = 0;
     int j = 0;
+
     while (infixStr[i] != '\0') {
         char token = infixStr[i];
+
         if (isspace(token)) {
             i++;
             continue;
         }
+
         if (isdigit(token)) {
             postfixStr[j++] = token;
             postfixStr[j++] = ' ';
         }
         else if (token == '+' || token == '-' || token == '*' || token == '/') {
-            while (!isEmpty(&stack) && predence(peek(&stack)) >= predence(token)) {
-                postfixStr[j++] = pop(&stack);
+            while (!isEmpty(stack) && precedence(peek(stack)) >= precedence(token)) {
+                postfixStr[j++] = (char)pop(stack);
                 postfixStr[j++] = ' ';
             }
-            push(&stack, token);
+            push(stack, token);
         }
-        if (token == '(') {
-            push(&stack, token);
-        } else if (token == ')') {
-            while (peek(&stack) != '(') {
-                postfixStr[j++] = pop(&stack);
+        else if (token == '(') {
+            push(stack, token);
+        }
+        else if (token == ')') {
+            if (isEmpty(stack)) {
+                printf("Скобки несбалансированны\n");
+                destroy(stack);
+                postfixStr[0] = '\0';
+                return;
+            }
+
+            while (!isEmpty(stack) && peek(stack) != '(') {
+                postfixStr[j++] = (char)pop(stack);
                 postfixStr[j++] = ' ';
             }
-            pop(&stack);
+
+            if (isEmpty(stack)) {
+                printf("Скобки несбалансированны\n");
+                destroy(stack);
+                postfixStr[0] = '\0';
+                return;
+            }
+
+            pop(stack);
         }
         i++;
     }
-    while (!isEmpty(&stack)) {
-        postfixStr[j++] = pop(&stack);
+
+    while (!isEmpty(stack)) {
+        char top = (char)peek(stack);
+        if (top == '(' || top == ')') {
+            printf("Скобки несбалансированны\n");
+            destroy(stack);
+            postfixStr[0] = '\0';
+            return;
+        }
+        postfixStr[j++] = (char)pop(stack);
         postfixStr[j++] = ' ';
     }
+
+    if (j > 0 && postfixStr[j-1] == ' ') {
+        j--;
+    }
+
     postfixStr[j] = '\0';
+    destroy(stack);
 }
 
-int main() 
-{   
-    char infixStr[20] = "3 + 4 * 2";
-    char postfixStr[20];
+int main()
+{
+    char infixStr[100];
+    char postfixStr[200];
+
+    scanf("%99[^\n]", infixStr);
+
     sortStation(infixStr, postfixStr);
-    printf("%s", postfixStr);
+
+    printf("%s\n", postfixStr);
+
     return 0;
 }
