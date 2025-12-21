@@ -1,27 +1,34 @@
-#include <stdio.h>
 #include "cycle.h"
+#include <stdio.h>
 
-
-void cicleCount(List* list, int n, int m)
+void cycleCount(List* list, int n, int m)
 {
-    while(n != 1) {
-        for(int i = 0; i < n; i = i + m - 1) {
-            deleteNode(list,i);
-             n--;
-        }
+    if (m <= 0 || n <= 0) {
+        return;
+    }
+
+    int current = 0;
+
+    while (n > 1) {
+        current = (current + m - 1) % n;
+        deleteAt(list, current);
+        n--;
     }
 }
 
 int main()
 {
-    int m = 0;
-    scanf("%d ",&m);
     int n = 0;
-    scanf("%d",&n);
-    List list = createList();
+    scanf("%d", &n);
+    int m = 0;
+    scanf("%d", &m);
+
+    List* list = createList();
     for (int i = 1; i < n + 1; i++) {
-        newCreate(&list,i);
+        newCreate(list, i);
     }
-    cicleCount(&list, n, m);
-    printList(&list);
+
+    cycleCount(list, n, m);
+    printList(list);
+    return 0;
 }
