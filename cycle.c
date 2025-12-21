@@ -1,21 +1,21 @@
+#include "cycle.h"
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 
-typedef struct ListNode
-{
+typedef struct ListNode {
     int value;
     struct ListNode* next;
 } ListNode;
 
-typedef struct List
-{
+typedef struct List {
     ListNode* head;
 } List;
 
-List createList()
+List* createList()
 {
-    List list = {.head = NULL};
+    List* list = malloc(sizeof(List));
+    list->head = NULL;
     return list;
 }
 
@@ -31,33 +31,33 @@ void newCreate(List* list, int value)
     }
 
     ListNode* current = list->head;
-    while(current->next != list->head){
+    while (current->next != list->head) {
         current = current->next;
     }
     current->next = node;
     node->next = list->head;
 }
 
-bool deleteNode(List* list, int index)
+bool deleteAt(List* list, int index)
 {
-    if (list->head == NULL) {
+    if (list == NULL || list->head == NULL) {
         return false;
     }
 
     if (index == 0) {
-        ListNode* deleteTo = list->head;
+        ListNode* toDelete = list->head;
 
-        if (deleteTo->next == list->head) {
+        if (toDelete->next == list->head) {
             list->head = NULL;
         } else {
             ListNode* last = list->head;
             while (last->next != list->head) {
                 last = last->next;
             }
-            list->head = deleteTo->next;
+            list->head = toDelete->next;
             last->next = list->head;
         }
-        free(deleteTo);
+        free(toDelete);
         return true;
     }
 
@@ -65,7 +65,7 @@ bool deleteNode(List* list, int index)
     ListNode* previous = NULL;
     int currentIndex = 0;
 
-    while(currentIndex < index) {
+    while (currentIndex < index) {
         previous = current;
         current = current->next;
         currentIndex++;
