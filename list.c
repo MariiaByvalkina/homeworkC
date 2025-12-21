@@ -69,7 +69,7 @@ void removeSortList(SortedList* list, int value)
     }
 
     ListNode* temp = current->next;
-    current->next = current->next->next;
+    current->next = temp->next;
     free(temp);
 }
 
