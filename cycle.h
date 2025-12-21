@@ -2,18 +2,17 @@
 
 #include <stdbool.h>
 
-typedef struct ListNode
-{
-    int value;
-    struct ListNode* next;
-} ListNode;
+// Объявление структуры
+typedef struct List List;
 
-typedef struct List
-{
-    ListNode* head;
-} List;
+// Создание пустого списка
+List* createList();
 
-List createList();
+// Добавление элемента в конец циклического списка
 void newCreate(List* list, int value);
-bool deleteNode(List* list, int index);
+
+// Удаление элемента по индексу
+bool deleteAt(List* list, int index);
+
+// Печать списка
 void printList(List* list);
