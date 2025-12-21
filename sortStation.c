@@ -1,6 +1,6 @@
-#include <stdio.h>
 #include "stack.h"
 #include <ctype.h>
+#include <stdio.h>
 
 int precedence(char op)
 {
@@ -30,18 +30,15 @@ void sortStation(char infixStr[], char postfixStr[])
         if (isdigit(token)) {
             postfixStr[j++] = token;
             postfixStr[j++] = ' ';
-        }
-        else if (token == '+' || token == '-' || token == '*' || token == '/') {
+        } else if (token == '+' || token == '-' || token == '*' || token == '/') {
             while (!isEmpty(stack) && precedence(peek(stack)) >= precedence(token)) {
                 postfixStr[j++] = (char)pop(stack);
                 postfixStr[j++] = ' ';
             }
             push(stack, token);
-        }
-        else if (token == '(') {
+        } else if (token == '(') {
             push(stack, token);
-        }
-        else if (token == ')') {
+        } else if (token == ')') {
             if (isEmpty(stack)) {
                 printf("Скобки несбалансированны\n");
                 destroy(stack);
@@ -78,7 +75,7 @@ void sortStation(char infixStr[], char postfixStr[])
         postfixStr[j++] = ' ';
     }
 
-    if (j > 0 && postfixStr[j-1] == ' ') {
+    if (j > 0 && postfixStr[j - 1] == ' ') {
         j--;
     }
 
