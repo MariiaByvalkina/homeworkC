@@ -1,18 +1,21 @@
 #pragma once
 
-#include <stddef.h>
+#include <stdbool.h>
 
-typedef struct ListNode{
-    int value;
-    struct ListNode* next;
-} ListNode;
+// Инициализация структуры (реализация в list.c)
+typedef struct SortedList SortedList;
 
-typedef struct List
-{
-    ListNode* head;
-} List;
+// Создание нового пустого сортированного списка
+SortedList* createList(void);
 
-List newCreate();
-void SortInsert(List* list, int value);
-void deleteTo(List* list, int value);
-void printList(List* list);
+// Вставка элемента с сохранением сортировки
+void insertSortList(SortedList* list, int value);
+
+// Удаление элемента
+void removeSortList(SortedList* list, int value);
+
+// Печать списка
+void printList(SortedList* list);
+
+// Очистка списка
+void destroy(SortedList* list);
