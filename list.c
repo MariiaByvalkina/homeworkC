@@ -1,25 +1,34 @@
+#include "list.h"
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct ListNode{
+typedef struct ListNode {
     int value;
     struct ListNode* next;
 } ListNode;
 
-typedef struct List
-{
+struct SortedList {
     ListNode* head;
-} List;
+};
 
-List newCreate()
+SortedList* createList(void)
 {
-    List list = {.head = NULL};
+    SortedList* list = malloc(sizeof(SortedList));
+    if (list == NULL) {
+        return NULL;
+    }
+    list->head = NULL;
     return list;
 }
 
-void SortInsert(List* list, int value)
+void insertSortList(SortedList* list, int value)
 {
     ListNode* node = malloc(sizeof(ListNode));
+    if (node == NULL) {
+        return;
+    }
+
     node->value = value;
     node->next = NULL;
 
@@ -35,16 +44,19 @@ void SortInsert(List* list, int value)
 
     node->next = current->next;
     current->next = node;
-
 }
 
-void deleteTo(List* list, int value)
+void removeSortList(SortedList* list, int value)
 {
+    if (list->head == NULL) {
+        return;
+    }
 
     if (list->head->value == value) {
         ListNode* current = list->head;
         list->head = list->head->next;
         free(current);
+        return;
     }
 
     ListNode* current = list->head;
@@ -52,13 +64,16 @@ void deleteTo(List* list, int value)
         current = current->next;
     }
 
+    if (current->next == NULL) {
+        return;
+    }
+
     ListNode* temp = current->next;
     current->next = current->next->next;
     free(temp);
 }
 
-
-void printList(List* list)
+void printList(SortedList* list)
 {
     ListNode* current = list->head;
     while (current != NULL) {
@@ -66,4 +81,15 @@ void printList(List* list)
         current = current->next;
     }
     printf("\n");
+}
+
+void destroy(SortedList* list)
+{
+    ListNode* current = list->head;
+    while (current != NULL) {
+        ListNode* next = current->next;
+        free(current);
+        current = next;
+    }
+    free(list);
 }
