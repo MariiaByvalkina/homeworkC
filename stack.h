@@ -22,4 +22,3 @@ int peek(Stack* stack);
 
 // Очистка стека
 void destroy(Stack* stack);
-
