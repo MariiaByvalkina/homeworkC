@@ -1,8 +1,8 @@
-#include <stdio.h>
-#include <stdbool.h>
 #include "list.h"
+#include <stdbool.h>
+#include <stdio.h>
 
-void menu()
+void printMenu()
 {
 
     printf("---Меню---\n");
@@ -10,38 +10,43 @@ void menu()
     printf("2.Удалить элемент\n");
     printf("3.Показать список\n");
     printf("0.Выйти\n");
-    printf("Выберите команду для выполнения\n");
 }
-void runDialog() {
-    menu();
-    List list = newCreate();
 
+void runDialog(void)
+{
+    printMenu();
+    printf("Выберите команду: ");
+
+    SortedList* list = createList();
     int command = 0;
     int value = 0;
+
     while (true) {
         scanf("%d", &command);
-        if (command == 1) {
-            printf("Введите значение\n");
-            scanf("%d", &value);
-            SortInsert(&list, value);
-            printf("Выберите команду\n");
 
-        }
-        else if (command == 2) {
-            printf("Введите значение\n");
-            scanf("%d", &value);
-            deleteTo(&list, value);
-            printf("Выберите команду\n");
-        }
-        else if (command == 3) {
-            printList(&list);
-            printf("Выберите команду\n");
-        } else {
+        if (command == 0) {
             break;
         }
-    }
-}
 
+        if (command == 1) {
+            printf("Введите значение: ");
+            scanf("%d", &value);
+            insertSortList(list, value);
+        } else if (command == 2) {
+            printf("Введите значение: ");
+            scanf("%d", &value);
+            removeSortList(list, value);
+        } else if (command == 3) {
+            printList(list);
+        } else {
+            printf("Неизвестная команда\n");
+        }
+
+        printf("Выберите команду: ");
+    }
+
+    destroy(list);
+}
 
 int main()
 {
