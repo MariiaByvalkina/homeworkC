@@ -1,6 +1,7 @@
 #include <stdio.h>
 
-int main() {
+int main()
+{
     int kc = 0;
     for (int s = 0; s < 28; s++) {
         int k = 0;
@@ -13,7 +14,7 @@ int main() {
                 }
             }
         }
-        kc += k*k;
+        kc += k * k;
     }
     printf("%d\n", kc);
     return 0;
